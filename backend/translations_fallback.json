@@ -1,0 +1,54 @@
+{
+    "denied_templates": {
+        "hi": {
+            "intro": "आपका ऋण आवेदन अस्वीकार कर दिया गया है।",
+            "main_factors": "मुख्य कारण थे:",
+            "increasing_risk": "जोखिम बढ़ा रहा है",
+            "decreasing_risk": "जोखिम कम कर रहा है",
+            "impact": "प्रभाव"
+        },
+        "mr": {
+            "intro": "तुमचा कर्ज अर्ज नाकारला गेला आहे.",
+            "main_factors": "मुख्य कारणे होती:",
+            "increasing_risk": "जोखीम वाढवत आहे",
+            "decreasing_risk": "जोखीम कमी करत आहे",
+            "impact": "प्रभाव"
+        }
+    },
+    "approved_templates": {
+        "hi": {
+            "intro": "आपका ऋण आवेदन स्वीकृत हो गया है।",
+            "main_factors": "मुख्य सकारात्मक कारक थे:"
+        },
+        "mr": {
+            "intro": "तुमचा कर्ज अर्ज मंजूर झाला आहे.",
+            "main_factors": "मुख्य सकारात्मक घटक होते:"
+        }
+    },
+    "feature_labels": {
+        "hi": {
+            "RevolvingUtilizationOfUnsecuredLines": "आपका क्रेडिट उपयोग अनुपात",
+            "age": "आपकी आयु",
+            "NumberOfTime30_59DaysPastDueNotWorse": "30-59 दिनों की देर से भुगतान का इतिहास",
+            "DebtRatio": "आपका ऋण-से-आय अनुपात",
+            "MonthlyIncome": "आपकी मासिक आय",
+            "NumberOfOpenCreditLinesAndLoans": "खुली क्रेडिट लाइनों की संख्या",
+            "NumberOfTimes90DaysLate": "90+ दिनों की देर से भुगतान का इतिहास",
+            "NumberRealEstateLoansOrLines": "रियल एस्टेट ऋणों की संख्या",
+            "NumberOfTime60_89DaysPastDueNotWorse": "60-89 दिनों की देर से भुगतान का इतिहास",
+            "NumberOfDependents": "आश्रितों की संख्या"
+        },
+        "mr": {
+            "RevolvingUtilizationOfUnsecuredLines": "तुमचे क्रेडिट वापर प्रमाण",
+            "age": "तुमचे वय",
+            "NumberOfTime30_59DaysPastDueNotWorse": "30-59 दिवसांच्या उशीरा पेमेंटचा इतिहास",
+            "DebtRatio": "तुमचे कर्ज-ते-उत्पन्न प्रमाण",
+            "MonthlyIncome": "तुमचे मासिक उत्पन्न",
+            "NumberOfOpenCreditLinesAndLoans": "खुल्या क्रेडिट लाइन्सची संख्या",
+            "NumberOfTimes90DaysLate": "90+ दिवसांच्या उशीरा पेमेंटचा इतिहास",
+            "NumberRealEstateLoansOrLines": "रिअल इस्टेट कर्जांची संख्या",
+            "NumberOfTime60_89DaysPastDueNotWorse": "60-89 दिवसांच्या उशीरा पेमेंटचा इतिहास",
+            "NumberOfDependents": "अवलंबितांची संख्या"
+        }
+    }
+}

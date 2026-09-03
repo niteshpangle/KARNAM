@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.env
+data/*.db
+audit_store/*.db
+scratch_fix_roles.py
+.pytest_cache/
