@@ -159,8 +159,8 @@ def predict_endpoint(request: PredictRequest, current_user: dict = Depends(authe
 
 @app.get("/audit-log", response_model=List[AuditRecord])
 def get_audit_log(current_user: dict = Depends(authenticate_user)):
-    """Retrieve all audit log records, newest first."""
-    if current_user["role"] in ["admin", "auditor"]:
+    """Retrieve the full log for administrators or the caller's records."""
+    if current_user["role"] in {"admin", "authority", "auditor"}:
         records = read_all_records()
     else:
         records = read_user_records(current_user["username"])
@@ -171,6 +171,7 @@ def get_audit_log(current_user: dict = Depends(authenticate_user)):
         audit_records.append(
             AuditRecord(
                 record_id=r["record_id"],
+                username=r.get("username"),
                 timestamp=r["timestamp"],
                 applicant_input=r["applicant_input"],
                 decision=r["decision"],
@@ -187,7 +188,7 @@ def get_audit_log(current_user: dict = Depends(authenticate_user)):
 @app.get("/dashboard-stats")
 def get_dashboard_stats(current_user: dict = Depends(authenticate_user)):
     """Aggregate statistics for the auditor dashboard."""
-    if current_user["role"] in ["admin", "auditor"]:
+    if current_user["role"] in {"admin", "authority", "auditor"}:
         records = read_all_records()
     else:
         records = read_user_records(current_user["username"])
@@ -208,12 +209,16 @@ def get_dashboard_stats(current_user: dict = Depends(authenticate_user)):
     }
 
 @app.get("/predict/{record_id}/pdf", response_class=HTMLResponse)
-def get_pdf_report(record_id: str):
-    """Return printable HTML report for a decision. No auth required for easy download from UI popup."""
+def get_pdf_report(record_id: str, current_user: dict = Depends(authenticate_user)):
+    """Return a printable report to authorized audit users."""
     records = read_all_records()
     record = next((r for r in records if r["record_id"] == record_id), None)
     if not record:
         raise HTTPException(status_code=404, detail="Record not found")
+    if current_user["role"] not in {"admin", "authority", "auditor"} and record.get(
+        "username"
+    ) != current_user["username"]:
+        raise HTTPException(status_code=403, detail="Access denied")
     
     return generate_report_html(record)
 

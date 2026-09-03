@@ -42,13 +42,15 @@ def _get_user_db() -> sqlite3.Connection:
             role TEXT NOT NULL DEFAULT 'customer'
         );
     """)
-    # Insert a default admin user if table is empty
+    # Ensure the local development administrator always exists.
     cursor = conn.cursor()
-    cursor.execute("SELECT COUNT(*) FROM users")
-    if cursor.fetchone()[0] == 0:
-        default_pwd = bcrypt.hashpw("admin123".encode('utf-8'), bcrypt.gensalt())
-        conn.execute("INSERT INTO users (username, hashed_password, role) VALUES (?, ?, ?)",
-                     ("admin", default_pwd.decode('utf-8'), "admin"))
+    cursor.execute("SELECT id FROM users WHERE username = ?", ("admin",))
+    if cursor.fetchone() is None:
+        default_pwd = bcrypt.hashpw("admin123".encode("utf-8"), bcrypt.gensalt())
+        conn.execute(
+            "INSERT INTO users (username, hashed_password, role) VALUES (?, ?, ?)",
+            ("admin", default_pwd.decode("utf-8"), "admin"),
+        )
     conn.commit()
     return conn
 
@@ -113,3 +115,10 @@ def authenticate_user(credentials: HTTPAuthorizationCredentials = Security(secur
         raise HTTPException(status_code=401, detail="Token expired")
     except jwt.InvalidTokenError:
         raise HTTPException(status_code=401, detail="Invalid token")
+
+
+def require_admin(current_user: dict = Depends(authenticate_user)) -> dict:
+    """Allow audit access only to trusted administrative roles."""
+    if current_user["role"] not in {"admin", "authority", "auditor"}:
+        raise HTTPException(status_code=403, detail="Administrator access required")
+    return current_user

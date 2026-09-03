@@ -52,7 +52,7 @@ def _get_connection() -> sqlite3.Connection:
 # ---------------------------------------------------------------------------
 
 
-def write_record(record: dict, username: str) -> str:
+def write_record(record: dict, username: str = "admin") -> str:
     """
     Write a single audit record to the database (INSERT only).
 

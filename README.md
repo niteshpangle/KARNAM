@@ -67,6 +67,13 @@ streamlit run frontend/app.py --server.port 8501
 
 Navigate to **http://localhost:8501** in your browser.
 
+The Streamlit app requires authentication before making predictions. Use the
+default demo account `admin` / `admin123`, or select **Create account** on the
+login screen to register a normal customer account. Customer accounts can run
+predictions and view their own audit history; admin and auditor accounts can
+view the complete audit log. The same registration flow is also available via
+`POST /signup`.
+
 ---
 
 ## 📡 Port Numbers
