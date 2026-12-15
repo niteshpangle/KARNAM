@@ -1,4 +1,4 @@
-# XAI Audit Platform
+# KARNAAM - XAI Audit Platform
 
 **Explainable AI for Fair Lending — RBI-compliant audit trail for loan decisions**
 
