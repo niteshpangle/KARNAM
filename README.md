@@ -16,7 +16,7 @@ A platform that predicts loan approval/denial using XGBoost, provides SHAP-based
 
 ```bash
 # Clone and enter the project
-cd xai-audit-platform
+cd KARNAM
 
 # Create virtual environment
 python -m venv venv
